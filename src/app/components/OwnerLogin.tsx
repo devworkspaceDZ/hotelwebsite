@@ -12,6 +12,9 @@ interface OwnerLoginProps {
 export default function OwnerLogin({ onLogin }: OwnerLoginProps) {
   const [isSignUp, setIsSignUp] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const benefits = [
     'إدارة شاليهاتك بسهولة من مكان واحد',
@@ -52,7 +55,19 @@ export default function OwnerLogin({ onLogin }: OwnerLoginProps) {
                   </p>
                 </div>
 
-                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); onLogin(); }}>
+                <form className="space-y-4" onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!isSignUp) {
+                    if (email === 'admin@gmail.com' && password === 'admin') {
+                      setError('');
+                      onLogin();
+                    } else {
+                      setError('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+                    }
+                  } else {
+                    onLogin();
+                  }
+                }}>
                   {isSignUp && (
                     <>
                       <div className="grid grid-cols-2 gap-4">
@@ -84,6 +99,8 @@ export default function OwnerLogin({ onLogin }: OwnerLoginProps) {
                         type="email" 
                         placeholder="example@email.com" 
                         className="pr-10"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         required
                       />
                     </div>
@@ -97,6 +114,8 @@ export default function OwnerLogin({ onLogin }: OwnerLoginProps) {
                         type={showPassword ? 'text' : 'password'}
                         placeholder="••••••••" 
                         className="pr-10 pl-10"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                         required
                       />
                       <button
@@ -142,6 +161,10 @@ export default function OwnerLogin({ onLogin }: OwnerLoginProps) {
                         <a href="#" className="text-purple-600 hover:underline"> سياسة الخصوصية</a>
                       </span>
                     </div>
+                  )}
+
+                  {error && (
+                    <p className="text-red-500 text-sm text-center">{error}</p>
                   )}
 
                   <Button type="submit" className="w-full h-12 text-lg">
